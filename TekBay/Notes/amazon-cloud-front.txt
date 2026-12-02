@@ -1,0 +1,5 @@
+Amazon CloudFront:
+- content delivery network
+- ddos protection
+- caching
+

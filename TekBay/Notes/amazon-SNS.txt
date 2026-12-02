@@ -1,0 +1,10 @@
+Amazon SNS:
+- Simple Notification System
+
+Security:
+- for cross account notifications, configure topic policy and IAM permissions
+- KMS customer managed keys for control and compliance
+- HTTPS and access policies for secure flexible integration
+
+SNS + SQS:
+- for scalable, reliable event driven acrchitecture

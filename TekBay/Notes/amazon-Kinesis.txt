@@ -1,0 +1,2 @@
+Amazon Kinesis:
+- real time collection, processing and analyzing streaming data

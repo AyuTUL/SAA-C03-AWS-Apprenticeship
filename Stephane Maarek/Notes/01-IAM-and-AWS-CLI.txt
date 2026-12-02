@@ -1,0 +1,92 @@
+IAM Identity and Access Management
+- global service
+- root account created by default, shouldn't be used or shared
+
+User:
+- people in org, can be grouped
+- dont always have to belong to group
+- can belong to multiple groups
+
+Group:
+- contains only users, not other groups
+
+Permission:
+- users/groups can be JSON document called IAM policies
+- define permissions of users
+- least privilege principle, dont give more permissions than user needs
+
+IAM Policies:
+- inline policy, only attached to user
+
+Policy Structure:
+- version
+- id
+- statement
+	- sid
+	- effect: allow/deny
+	- principal: account/user/role polcy applies to
+	- action: list of actions policy allows/deny
+	- resource: list of resources actions applied to
+	- condition: when policy is in effect
+
+Password Policy:
+- min password length
+- require specific character types
+- allow IAM users to change own password
+- password expiration
+- prevent password reuse
+
+MFA Multi Factor Authentication:
+- password you know + security device you own
+- even if password is stolen/hacked, account isn't compromised since physical device is also needed
+- eg: virtual mfa, universal 2nd factor U2F security key, hardware key fob mfa device
+
+User Access:
+- AWS management console (password + MFA)
+- AWS CLI (access keys)
+- AWS SDK Software Developer Kits (access keys)
+- access keys are generated through AWS console
+- users manage their own access keys
+- access key id~= username
+- secret access key ~= password
+
+AWS CLI:
+- interact with AWS services using commands in CLI
+- direct access to public APIs of AWS services
+- alternative to AWS Management console
+
+AWS SDK:
+- language specific set of libraries APIs
+- access and mange AWS service programmatically
+- embedded with app, not use within terminal
+- supports js, python, php, .net, ruby, java, go, node.js, c++, android, ios, IoT
+
+IAM Roles:
+- some AWS service will need to perform actions on your behalf
+- to do so, we will assign permissions to AWS services with IAM roles
+- IAM roles are intended to be used by AWS services, not physical users
+- EC2 instance roles, lambda function roles, roles for cloud formation
+
+IAM Security Tools:
+- IAM Credentials Report (account-level): lists all account's users and status
+- IAM Access Advisor (user-level): shows permissions granted to user and when last accessed, can use this info to revise policies
+
+IAM Guidelines & Best Practices:
+- dont use root account except for AWS account setup
+- one physical user = one AWS user
+- assign users to groups, permissions to groups
+- create strong password policy
+- use and enforce MFA
+- create and use roles to give permissions to AWS services
+- use access keys for programmatic access CLI SDK
+- audit permissions of account with IAM Credentials Report
+- never share IAM users and access keys
+
+SUMMARY:
+- user: mapped to physical user, password for AWS console
+- group: contains users only
+- policies: JSON document that outlines permissions for users/groups
+- roles: for EC2 instances/AWS services
+- security: mfa + security policy
+- access keys: access AWS using CLI/SDK
+- audit: IAM credentials report & IAM access advisor

@@ -1,0 +1,23 @@
+Serverless:
+- easy for developers, they can focus on only code
+- AWS Lamda: event driven serverless compute
+- DynamoDB
+- AWS Cognito: user authentication
+- AWS API Gateway
+- AWS S3
+- AWS SNS SQS
+- AWS Kinesis Data Firehose
+- Aurora Serverless
+- Step Functions
+- Fargate
+
+EXAM: developers can focus solely on code with auto scaling, high availability, pay per use pricing
+
+AWS Lambda:
+- pay per request and compute time
+
+EXAM:
+- free tier for low traffic apps
+- allocate memory based on function needs to performance and cost
+- monitor usage and optimize function duration to control billing
+

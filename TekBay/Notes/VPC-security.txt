@@ -1,0 +1,38 @@
+Direct Connect DX:
+- physical connection
+- enables access to both private and public resources
+- for large data transfers, high reliability, low latency
+- new setup takes over one month time
+
+a. Dedicated Connections: 1, 10, 100, 400 Gbps
+b. Hosted Connections: 50 Mbps - 25 Gbps
+
+Encryption:
+- private but not encrypted by default
+- encrypted through Site-to-Site VPN
+
+Transit Gateway:
+- transitive routing between multiple VPCs
+- supports IP multicast for data distribution to multiple recipients
+
+Site-to-Site VPN ECMP:
+- Equal Cost Multi-Path
+- aggregate multiple VPN tunnels to balance traffic
+
+Traffic Mirroring:
+- capture and analyze network traffic in VPC
+- use case: content inspection, threat monitoring, troubleshooting network issues
+
+IPv6 in VPC:
+- EC2 instances cant be launched in subnet, not due to IPv6 exhaustion but because there are no available IPv4 addresses in subnet
+- solution is add another IPv4 CIDR block
+
+Egress-Only Internet Gateway:
+- IPv6 version of NAT Gateway
+- enables outbound-only internet access for instances over IPv6
+- blocks inbound connections initiated from public internet
+
+AWS Network Firewall:
+- protects entire amazon VPC network
+- layer 3-7 network protection
+- can inspect traffic in any direction

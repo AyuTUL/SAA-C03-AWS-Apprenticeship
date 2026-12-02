@@ -1,0 +1,74 @@
+DNS:
+- internet's phonebook
+- port : 53
+
+A : ipv4
+AAAA : ipv6
+CNAME / Canonical : map one domain to another
+MX Record / Mail Exchange : mail server for email delivery 
+
+Route 53:
+- highly available and scalable DNS
+
+Functions:
+- domain registration
+- DNS routing
+- health checking
+
+Hosted Zones:
+- container that stoes DNS records
+
+Types:
+- public: connected to internet
+- private: VPC to VPC
+
+TTL:
+1. high TTL (24 hrs): 
+- reduce no. of DNS queries sent to route 53 
+- low traffic & cost
+- increase caching duration, clients may use outdated records
+
+1. high TTL (24 hrs): 
+- increase no. of DNS queries sent to route 53 
+- high traffic & cost
+- no outdated records
+
+Public resource:
+Endpoint → Route 53 Health Check → Healthy/Unhealthy
+
+Private resource:
+Private EC2 → CloudWatch Metric → CloudWatch Alarm → Route 53 Health Check → Healthy/Unhealthy
+
+
+
+Routing Policies:
+- defines how service responds to DNS queries
+- doesn't route network traffic, tells clients which IP/hostname to use
+
+Types:
+1. Simple:
+- return single value for all requests
+
+2. Weighted:
+- enables control over % of DNS request routed to each resource
+- weight determines proportion of traffic each resource receives
+
+3. Failover / Active-Passive:
+- DNS request auto routes to 2ndary backup resource if primary fails 
+
+4. Latency Based:
+- routes DNS query to resource providing lowest latency to user
+
+5. Geolocation:
+- rules based on geographical location of only user's IP
+
+6. Multi-Value Answer:
+- route to multiple resources by returning multiple values in DNS response
+
+7. Geoproximity:
+- route DNS queries based on geographic location of users and resources both
+- geographic coverage
+
+9. IP Based:
+- based on user's IP
+- similar to geoproximity

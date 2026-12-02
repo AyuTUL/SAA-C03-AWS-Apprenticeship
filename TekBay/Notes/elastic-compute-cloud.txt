@@ -1,0 +1,130 @@
+EC2:
+- Elastic Compute Cloud
+- provides Infrastructure as a Service IaaS
+- renting virtual machines, virtual storage, load balancing, scaling
+
+	sabai aafaile milaunu parxa, higher flexibility
+
+EC2 Sizing:
+- choose OS
+- specify no. of CPU cores and types
+- configure RAM size
+
+-select storage type :
+	- EBS / EFS
+	- local instance storage (EC2 Instance Store)
+
+- network configuration like NIC speed, public IP
+- security group
+
+EC2 User Data (Bootstrapping):
+- runs once at first instance launch
+- automates initial setup tasks
+
+EC2 Instance Types & Families:
+- General Purpose : balanced CPU, memory , network
+- Compute Optimized : high CPU performance
+- Memory Optimized : large RAM
+- Storage Optimized : high IOPS local storage
+- Accelerated Computing : hardware accelerators
+- High Performance Computing : for complex simulations\
+
+Security Groups:
+- virtual firewall for EC2 instances
+- defines how traffic is allowed in and out of EC2 instances using only rules
+- regulates : 
+	- port access
+	- permitted IP ranges
+	- inbound / outbound traffic
+
+	security guard jasto ho, jo pai tei lai vitra aune Nadine
+
+- can be attached to multiple EC2 instances, but only in same region and VPC
+- rules are enforced outside EC2 instance
+- by default, all inbound traffic is blocked, all outbound traffic is allowed
+
+EC2 Instance Connect:
+- users connect to EC2 instance directly through web browser
+- port 22 SHH must be open in instance security group to allow access
+
+EC2 Instance Purchasing Options:
+- On-Demand Instance : pay by the second, for short / unpredictable workloads with predictable pricing
+- Reserved Instances (1 & 3 years) :
+	- Standard Reserved Instances : for steady / long term workload
+	- Convertible Reserved Instances : change instance types / families during term 
+
+- Saving Plans (1 & 3 years) : consistent amount of usage ($/hr) for long workloads with flexibility
+- Spot Instances : spare AWS capacity with steep discounts, short interruptible workloads
+- Dedicated Hosts : book entire physcial servers
+- Dedicated Instances : run on hardware isolated from other AWS customers without dedicated host mgmt
+- Capacity Reservations : reserve capacity in specific AZ ofr any duration
+
+Spot Fleet:
+- collection of Spot Instances and On-Demand Instances
+
+Elastis IP:
+- when EC2 instance is stopped and started, public IP changes
+- elastic IP remains same across stops and starts
+
+EC2 Placement Groups:
+- how EC2 instances are placed in AWS infrastructure to optimize performance
+
+- Cluster:
+	- close instances are close in single AZ
+	- low latency, high throughput, high performance computing
+	- limited to single AZ, limited no. of instances, instance type restrictions
+
+- Spread:
+	- distributes instances across distinct hardware racks to minimize correlatd failures
+	- upto 7 instances per AZ group
+	- can span multiple AZ for greater resilience
+
+- Partition:
+	- distribute instance across multiple logical parititions within AZ
+	- max 7 partitions per AZ
+	- helps contain failures to single partition without affecting others
+
+Elastic Network Interface ENI:
+- virtual network card for VPC
+- bound to specific AZ
+
+EC2 Hibernate:
+- 
+
+
+
+
+
+
+
+
+
+Elastic Load Balancer:
+- high availability
+
+
+ELB Types:
+- Classic Load Balancer:
+	- layer 4 (transport layer) & layer 7 (application layer)
+
+- Application Load Balancer:
+	- layer 7 (application layer)
+	- advanced routing: host-based & path-based routing
+	- supports multiple SSL certificates
+	- used for microservice
+	- cross zone load balancing enabled by default
+
+- Network Load Balancer:
+	- layer 4 (network layer)
+	- low latency
+
+- Gateway Load Balancer:
+	- layer 3 (network layer, IP protocol)
+	- 3rd party network
+
+Sticky Session:
+- request from same user go to same instance
+
+Cross-Zone Load Balancing:
+- enabled : requests are distributed according to no. of instances in AZ
+- disabled : requests are distributed according to no. of AZ only

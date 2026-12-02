@@ -1,0 +1,60 @@
+Amazon RDS:
+- supports relational database using SQL
+
+
+
+
+Read Replicas:
+- read only copies of primary database instance
+- asynchronous replication
+- for data analysis
+
+Multi AZ:
+- synchronous replication in different AZ for standby
+- for back up in case of failure
+
+Custom:
+- only Oracle and MS SQL Server
+- can use SSH
+
+Amazon Aurora:
+- supports only PostgreSQL & MySQL
+- optimized for AWS cloud
+- 20% more cost than standard RDS
+
+Replicas Auto Scaling:
+- auto adjusts no. of read replicas acc to workload demands
+- real time metrics from Amazon CloudWatch
+- user can set scaling policy to define min max replicas
+
+
+
+
+Serverless:
+
+
+Global Aurora:
+- db in one region into multiple
+
+Amazon RDS Backups:
+- Automated Backups: 1-35 days, cant be deleted
+- Manual DB Snapshots: created & deleted by user
+
+Restoring RDS & Aurora:
+- restoring creates new db, doesn't overwrite existing
+- Percona XtraBackup for Aurora Cluster
+
+Database Cloning:
+- clone is independent to source db
+- for testing
+
+RDS Proxy:
+- share db connections
+- high availability scalability
+
+Amazon ElastiCache:
+- in-memory data stores like Redis & Memcached
+- extreme high performance, low latency
+
+
+

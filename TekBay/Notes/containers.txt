@@ -1,0 +1,9 @@
+Docker:
+- public image repository
+
+EXAM: for private use amazon ECR
+
+ECS	AWS native
+EKS	Kubernetes
+Fargate	serverless compute
+ECR	iamge storage	

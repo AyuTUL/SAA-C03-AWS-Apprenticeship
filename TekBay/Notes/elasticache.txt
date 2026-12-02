@@ -1,0 +1,13 @@
+ElastiCache - Security:
+Redis - SSL / TLS
+Memcached - SASL
+
+ElastiCache - Strategies:
+1. Lazy Loading / Cache Aside:
+- data is loaded on demand
+
+2. Write Through:
+- update cache and database on every write operation
+
+ElastiCache - UseCase (Redis):
+- gaming leaderboard
