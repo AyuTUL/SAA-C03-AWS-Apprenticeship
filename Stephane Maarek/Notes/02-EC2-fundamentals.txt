@@ -1,0 +1,92 @@
+Amazon EC2 Elastic Compute Cloud:
+- IaaS Infrastructure as a Service
+- renting virtual machines (EC2)
+- storing data on virtual drives (EBS)
+- distributing load across machines (ELB)
+- scaling services using auto scaling group (ASG)
+
+EC2 sizing & config options:
+- OS: Linux, windows, mac os
+- computer power and cores: CPU
+- RAM
+- storage space: network attached (EBS,EFS) & hardware (EC2 Instance)
+- network card: speed of card, public IP address
+- firewall rules: security group
+- bootstrap script: EC2 user data
+
+EC2 User Data:
+- possible to boostrap instances using EC2 user data script
+- bootstrapping means launching commands when a machine starts
+- run only once at instance first start
+- automate boot tasks like:
+	- installing updates
+	- installing sofwatre
+	- downloading common files from internet
+- script runs with root user
+
+EC2 Instance Naming Convention:
+	m5.2xlarge
+m: instance class
+5: generation
+2xlarge: size withing instance class
+
+EC2 Instance Types:
+1. General Purpose:
+- diversity of workloads like web servers, code repos
+- balance between compute, memory, networking
+- t2.micro is free tier
+
+2. Compute Optimized:
+- compute optimized tasks that require high performance processors
+- starts with c like C5, C6
+	- batch processing workloads
+	- media transcoding
+	- high performance web servers
+	- HPC high performance computing
+	- scientific modeling & ML
+	- dedicated gaming servers
+
+3. Memory Optimized:
+- fast performance for workloads that process large data sets in memory
+- starts with r like R5, x, high memory, z1
+	- high performance, relational/non-relational databases
+	- distributed web scale cache stores
+	- in memory databases optimized for BI business intelligence
+	- apps performing real time processing of big unstructured data
+
+4. Storage Optimized:
+- storage intensive tasks that require high, sequential read and write access to large data sets on local storage
+- start with i,d,h1
+	- high frequency OLTP online transaction processing systems
+	- relational & NoSQL databases
+	- cache for in-memory databases like Redis
+	- data warehousing applications
+	- distributed file systems
+
+Security Groups:
+- fundamental in network security in AWS
+- control how traffic is allowed into/out of EC2 instance
+- contain only allow rules
+- reference by IP or security group
+
+- act as firewall on EC2 instances, regulate:
+	- access to ports
+	- authorized IP ranges-ipv4 & ipv6
+	- control of inbound network (from other to instance)
+	- control of outbound network (from instance to other)
+
+- can be attached to multiple instances
+- locked down to a region/VPC combo
+- lives outside of EC2, if traffic is blocked, EC2 wont see it
+- good to maintain one SG for SSH access
+- if app isn't accessible (timeout), SG issue
+- if connection refused error, app error or not launched
+- by default, all inbound traffic is blocked, all outbound traffic is authorized
+
+Class ports to know:
+- 22: SSH Secure Shell - login to Linux instance
+- 21: FTP File Transfer Protocol - upload files into a file share
+- 22: SFTP Secure File Transfer Protocol - upload files using SSH
+- 80: HTTP - access unsecured websites
+- 443: HTTPS - access secured websites
+- 3389: RDP Remote Desktop Protocol - log into windows instance
