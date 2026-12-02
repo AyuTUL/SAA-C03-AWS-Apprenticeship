@@ -90,3 +90,5 @@ Class ports to know:
 - 80: HTTP - access unsecured websites
 - 443: HTTPS - access secured websites
 - 3389: RDP Remote Desktop Protocol - log into windows instance
+
+SSH Secure Shell:

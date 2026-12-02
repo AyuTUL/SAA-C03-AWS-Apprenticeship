@@ -1,0 +1,200 @@
+Amazon S3 Simple Storage Service:
+- store objects (files) in buckets (directories)
+- unlimited scalability
+
+Buckets:
+- must have globally unique name
+- buckets are defined at region level
+
+Objects:
+- have key ie full path composed of prefix + object name
+	s3://bucket/folder1/folder2/file.txt
+prefix: folder1/folder2/
+object name: file.txt
+- no directories inside bucket, only long key containing /
+- max size is 50TB
+- if uploading more than max size, must use multi part upload
+
+Security:
+1. User based:
+- IAM policies: which API calls should be allowed for specific user from IAM 
+
+2. Resource based:
+- bucket policies: bucket wide rules, allows cross account
+- object ACL access control list: finer grain
+- bucket ACL access control list: less common
+
+EXAM TIP ACL:
+- IAM principal can access S3 object if:
+	- user IAM permissions ALLOW  OR resource policy ALLOW 
+	- AND no explicit deny
+
+3. Encryption:
+- encrypt objects in S3 using encryption keys
+
+Bucket Policies:
+- resource based JSON policies for entire bucket
+- define who can access bucket and what actions they can perform
+	- resources: buckets & objects
+	- effect: allow/deny
+	- actions: set of API to allow/deny
+	- principal: account/user/roles/service to apply policy to
+- for allow/deny public access to bucket
+- for forcing objects to be encrypted at upload
+- for cross account access
+
+Versioning:
+- enabled at bucket level
+- same key overwrite will change version
+- for protecting against unintended deletes by restoring version
+- for easy roll back to previous version
+
+EXAM TIP:
+- file not versioned before enabling versioning will have version null
+- disabling versioning wont delete previous versions
+
+Replication:
+- must enable versioning in source and destination buckets
+- buckets can be in different AWS accounts
+- asynchronous copying
+- must give proper IAM permission to S3
+
+1. CRR Cross Region Replication: compliance, lower latency access, cross account
+2. SRR Same Region Replication: log aggregation, live replication between production & test accounts
+
+- after enabling replication, only new objects are replicated
+- replicate only existing objects using S3 Batch Replicates
+- no chaining of replication
+
+Storage Classes:
+- can move between classes manually or using S3 lifecycle configurations
+
+1. Standard - General Purpose:
+- high availability 99.99%
+- for frequently accessed data
+- low latency, high throughput
+- sustain 2 concurrent facility failures
+- for big data analytics, mobile & gaming apps, content distribution
+- no min storage duration charge
+- no retrieval fee
+
+2. Standard - IA Infrequent Access:
+- for less frequently accessed but rapid access
+- cheaper than standard
+- high availability 99.9%
+- for disaster recovery, backups
+- 30 days min storage duration charge
+- retrieval fee
+
+3. One Zone - IA Infrequent Access:
+- high durablility 99.99% but data lost if AZ is destroyed
+- 99.5% availability
+- for storing secondary backup copies of on premises data, recreatable data
+- 30 days min storage duration charge
+- retrieval fee
+
+4. Glacier:
+- instant retrieval, flexible retrieval, deep archive
+- low cost object storage for archiving/backup
+- price for storage + object retrieval cost
+- 30,30,90 days min storage duration charge
+- retrieval fee
+
+5. Intelligent Tiering:
+- small monthly monitoring & auto tiering fee
+- moves objects automatically between access tiers based on usage
+- tiers: frequent, infrequent, archive instant, archive access, deep archive access
+- no min storage duration charge
+- no retrieval fee
+
+6. Express One Zone:
+- high performance, single AZ storage class
+- low latency, high performance, availability
+- for latency sensitive, data intensive aps, AI ML training, financial modeling
+
+Lifecycle Rules:
+- automate transition & expiration of objects in buckets
+- for optimizing storage costs and manage data
+- for certain prefix or object tags
+
+1. Transition Actions:
+- configure objects to transition to another storage class
+- move to standard IA after 60 days
+- move to glacier after 180 days
+
+2. Expiration Actions:
+- configure objects to delete after some time
+- for deleting old versions
+- for deleting incomplete multi part uploads
+
+Requester Pays:
+- in general, bucket owners pay for all S3 storage and data transfer costs
+- with requester pays buckets, requester pays cost of request and data download
+- for sharing large datasets with other accounts
+- requester must be AWS authenticated
+
+Event Notifications:
+- event types like object create, remove, restore, replication
+
+Amazon EventBridge:
+- advanced filtering with JSON rules
+- sending events to multiple destinations like Step Functions, Kinesis Streams, Firehose
+- event archiving, replay, reliable event delivery
+- for building scalable, event driven apps
+
+Performance:
+- multi part upload: for files > 5GB, parallel transfer for faster speed
+- transfer acceleration: transfer file to edge location which forwards to target s3, compatible with multi part upload
+- byte range fetches: downloading specific portions of objects concurrently, compatible with multi part upload
+
+Storage Lens:
+- detect anomalies, optimize costs, implement data protect practices
+
+Security:
+1. SSE Server Side Encryption:
+- SSE-S3 SSE with S3-Managed keys:
+	- enabled by default for new buckets/objects
+	- keys handled, managed, owned by AWS
+	- AES-256, data encrypted at rest
+
+- SSE-KMS SSE with Key Management Service Keys: 	
+	- keys handled, managed by AWS KMS
+	- for user control + audit key usage using CloudTrail
+	- limited by KMS limits
+	
+- SSE-C SSE with Customer-Provided Keys:  
+	- keys managed by customer
+	- S3 doesn't store keys provided by customer
+	- must use HTTPS\
+
+2. Client Side Encryption:
+- client libraries like amazon s3 client side encryption library
+- customer must encrypt data before sending to S3 & decrypt data after retrieving themselves
+- customer fully manage keys and encryption cycle
+
+3. Encryption in Transit:
+- use SSL/TLS protocols
+- HTTP endpoint: not encrypted
+- HTTP endpoint: encrypted in flight
+
+EXAM TIPS:
+SSE-S3: simplicity
+SSE-KMS: governance
+SSE-C: full control
+Client-side: AWS should never handle plaintext
+
+CORS Cross Origin Resource Sharing:
+- controls how resources in bucket can be accessed by web apps from different domain
+- without CORS, browsers block cross origin requests by default
+- for hosting website on one domain that loads image stored in bucket in another domain
+
+MFA Delete:
+- MFA to permanently delete object version or disable versioning
+- MFA not needed to enable versioning or list deleted versions
+- versioning must be enabled first
+- only root account/bucket owner can enable/disable MFA delete
+
+Access Logs:
+- for auditing
+- requests made to S3 will be logged to another S3 bucket
+- dont set logging bucket to be monitored bucket

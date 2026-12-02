@@ -11,8 +11,8 @@ Group:
 - contains only users, not other groups
 
 Permission:
-- users/groups can be JSON document called IAM policies
-- define permissions of users
+- users/groups receive permission through JSON document called IAM policies
+- defines what actions users can perform
 - least privilege principle, dont give more permissions than user needs
 
 IAM Policies:
@@ -65,11 +65,18 @@ IAM Roles:
 - some AWS service will need to perform actions on your behalf
 - to do so, we will assign permissions to AWS services with IAM roles
 - IAM roles are intended to be used by AWS services, not physical users
-- EC2 instance roles, lambda function roles, roles for cloud formation
+- provides temporary security credentials for role session
+- EC2 instance roles, cross account access roles, lambda function roles, roles for cloud formation
 
 IAM Security Tools:
-- IAM Credentials Report (account-level): lists all account's users and status
-- IAM Access Advisor (user-level): shows permissions granted to user and when last accessed, can use this info to revise policies
+1. IAM Credentials Report (account-level):
+- lists all users in AWS account
+- shows status of each user's credentials including passwords, access keys, mfa devices
+- audit & identify credential related security issues across entire account
+
+2. IAM Access Advisor (user-level):
+- shows permissions granted to user and when last accessed permitted AWS service
+- optimize permissions by identifying unused access
 
 IAM Guidelines & Best Practices:
 - dont use root account except for AWS account setup
@@ -84,9 +91,11 @@ IAM Guidelines & Best Practices:
 
 SUMMARY:
 - user: mapped to physical user, password for AWS console
-- group: contains users only
-- policies: JSON document that outlines permissions for users/groups
-- roles: for EC2 instances/AWS services
-- security: mfa + security policy
+- group: contains users only, easier permission management
+- policies: JSON document that defines permissions for users/groups
+- roles: permissions for AWS services like EC2/Lambda to act on your behalf
+- security: mfa + password policy
+- AWS CLI: cmd line tool for managing AWS services
+- AWS SDK: libraries for programmatic AWS access via code
 - access keys: access AWS using CLI/SDK
-- audit: IAM credentials report & IAM access advisor
+- audit: IAM credentials report & IAM access advisor to monitor credential status and permissions
