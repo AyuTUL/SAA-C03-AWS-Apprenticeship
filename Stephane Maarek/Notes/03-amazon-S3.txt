@@ -60,10 +60,10 @@ Replication:
 - must give proper IAM permission to S3
 
 1. CRR Cross Region Replication: compliance, lower latency access, cross account
-2. SRR Same Region Replication: log aggregation, live replication between production & test accounts
+2. SRR Same Region Replication: log aggregation, live replication between production & test accounts, disaster recovery
 
 - after enabling replication, only new objects are replicated
-- replicate only existing objects using S3 Batch Replicates
+- replicate only existing objects or failed replication using S3 Batch Replicates
 - no chaining of replication
 
 Storage Classes:
@@ -84,21 +84,21 @@ Storage Classes:
 - high availability 99.9%
 - for disaster recovery, backups
 - 30 days min storage duration charge
-- retrieval fee
+- retrieval fee per GB
 
 3. One Zone - IA Infrequent Access:
 - high durablility 99.99% but data lost if AZ is destroyed
 - 99.5% availability
 - for storing secondary backup copies of on premises data, recreatable data
 - 30 days min storage duration charge
-- retrieval fee
+- retrieval fee per GB
 
 4. Glacier:
 - instant retrieval, flexible retrieval, deep archive
 - low cost object storage for archiving/backup
 - price for storage + object retrieval cost
 - 30,30,90 days min storage duration charge
-- retrieval fee
+- retrieval fee per GB
 
 5. Intelligent Tiering:
 - small monthly monitoring & auto tiering fee
@@ -127,6 +127,10 @@ Lifecycle Rules:
 - for deleting old versions
 - for deleting incomplete multi part uploads
 
+Storage Class Analytics:
+- only to transition from standard to standard IA
+- takes 24-48 hours to first start
+
 Requester Pays:
 - in general, bucket owners pay for all S3 storage and data transfer costs
 - with requester pays buckets, requester pays cost of request and data download
@@ -135,6 +139,7 @@ Requester Pays:
 
 Event Notifications:
 - event types like object create, remove, restore, replication
+- send to SNS, SQS, Lambda function
 
 Amazon EventBridge:
 - advanced filtering with JSON rules
@@ -145,7 +150,7 @@ Amazon EventBridge:
 Performance:
 - multi part upload: for files > 5GB, parallel transfer for faster speed
 - transfer acceleration: transfer file to edge location which forwards to target s3, compatible with multi part upload
-- byte range fetches: downloading specific portions of objects concurrently, compatible with multi part upload
+- byte range fetches: reading file, downloading specific portions of objects concurrently
 
 Storage Lens:
 - detect anomalies, optimize costs, implement data protect practices
@@ -188,6 +193,10 @@ CORS Cross Origin Resource Sharing:
 - without CORS, browsers block cross origin requests by default
 - for hosting website on one domain that loads image stored in bucket in another domain
 
+Default Encryption:
+- auto encrypts new objects as they are written to bucket
+- bucket policies are evaluated before default encryption
+
 MFA Delete:
 - MFA to permanently delete object version or disable versioning
 - MFA not needed to enable versioning or list deleted versions
@@ -197,4 +206,39 @@ MFA Delete:
 Access Logs:
 - for auditing
 - requests made to S3 will be logged to another S3 bucket
+- logs can be analyzed by Amazon Athena, Amazon CloudWatch
 - dont set logging bucket to be monitored bucket
+
+Pre-Signed URLs:
+- secure, temporary access to object in bucket without needing to edit bucket policies or share AWS credentials
+- authorized users generate pre signed URL for specific object, operation, expiration time
+- anyone with URL can perform specified action till URL is valid
+- access permission is based on IAM credentials of user who generated URL
+
+Glacier Vault Lock:
+- bucket level
+- WORM Write Once Read Many model, data cant be changed/deleted after written
+- define Vault Lock Policy for compliance 7 retention, then lock it to prevent future edits (immutable)
+- for preventing accidental/malicious changes
+
+Object Lock:
+- WORM Write Once Read Many model to prevent object version from being modified/deleted
+- versioning is prerequisiste, lock status is stored with each object version
+- retention period (fixed, configurable time window, ie expiration date), legal holds (protection until manually removed, no expiration date, independent of retention period)
+- compliance mode for strict immutability, locked object not even removable by root users
+- governance mode to allow privileged users remove lcok when needed
+
+Access Points:
+- named network endpoint attached to bucket with own customized access policy and network controls
+- granular access permission according to user, app or use case
+- restrict access to specific VPC using VPC endpoint and control public access settings per access point
+
+Object Lambda:
+- add own code to process data retrieved from S3 before returning to app
+- use AWS lambda to automatically process and transform data
+- requires access point
+
+
+RECORDING NOTES:
+event notification ma only 3 services SQS SNS Lambda, one click ma send garxa
+eventbridge ma 18 services, rule set garera choose garne

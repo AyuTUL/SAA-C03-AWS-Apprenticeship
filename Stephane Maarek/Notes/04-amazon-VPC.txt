@@ -1,0 +1,219 @@
+VPC Virtual Private Cloud:
+- by default with public ipv4 address
+- max 5 per region
+
+Reserved IP:
+- 10.0.0.0: network address
+- 10.0.0.1: VPC router (default gateway)
+- 10.0.0.2: amazon DNS
+- 10.0.0.3: future use
+- 10.0.0.255: broadcast address even though not supported by VPC
+
+Internet Gateway:
+- allows resources in VPC to connect to internet
+- horizontally scalable, highly available, redundant within region
+- created separately from VPC then attached, 1:1
+
+| gateway vaneko vpc vitra internet xirne dhoka |
+
+Route Table:
+- contains routes that directs netowkr traffic within VPC
+
+| google map jasto bato dekhaune |
+
+Bastion Host:
+- secure gateway for accessing private instance inside VPC
+
+| public to private |
+
+NAT Instance:
+- instance in private subnets can access internet
+- enables outbound but blocks inbound
+- set in public
+- manually
+
+| private to public manual|
+
+NAT Gateway:
+- AWS managed
+- specific AZ with elastic IP
+- one per AZ
+- fee based on usage duration and bandwidth consumption
+
+| private to public AWS managed|
+
+Security Group:
+- virtual firewall controlling inbound outbound traffic
+- instance level, n:n
+- stateful, outbound response to permitted inbound is auto permitted | yaad garirakhne |
+- by default, inbound traffic block, all outbound enabled
+
+NACL Network Access Control List:
+- stateless, outbound response to permitted inbound must be explicitly permitted | vitra auda, baira jada dubai tira check garne |
+- subnet level, 1:1
+
+| NACL le subnet protect, SG le instance protect |
+
+Ephemeral Ports:
+- temporary unique source ports
+
+| kata bata airako xa, kata pathaune ho identify garxa |
+
+VPC Peering:
+- private connection between VPCs
+- can be different regions/accounts
+- non transitive
+
+| separate VPC peering connection banaune, ani matra duita VPC connect garne |
+
+AWS Private Link:
+- privately connect VPC to service
+- no need for internet gateway, NAT device, public IP, AWS direct connect, site to site VPN
+
+| VPC Peering vanda PrivateLink badhi private |
+
+VPC Endpoints:
+- private connection between VPC and service without using public internet
+
+*****
+1. Gateway Endpoint: Amazon S3, DynamoDB, free
+2. Interface Endpoint: powered by PrivateLink, ENI Elastic Network Interface to connect to many AWS services, hourly charge
+
+| ENI vaneko SIM card jasto |
+
+EXAM TIPS:
+- gateway endpoint almost always recommended
+- interface endpoint when access needed from on premises, another VPC, different AWS region
+****
+
+VPC Flow Logs:
+- traffic info sent to s3, cloudwatch logs, kinesis data firehose
+- subnet, VPC, ENI level
+
+| kosle access gareko barema info audit garna lai use garne |
+
+EXAM TIPS:
+troubleshooting:
+- incoming:
+	inbound reject: NACL / SG
+	inbound accept, outbound reject: NACL
+- outgoing:
+	outbound reject: NACL / SG
+	outbound accept, inbound reject: NACL
+
+Site to Site VPN:
+- secure connection between on premises and AWS VPC over public internet
+- VPW Virtual Private Gateway, AWS side VPN connector for VPC
+- CGW Customer Gateway, physical/software at on premises side
+- IPsec, IKEv2, AES 256, SHA
+
+| VPC peering ma dubai cloud ma, site to site ma euta on premises |
+| VPW CGW dubai dhoka |
+| route table le direction dinxa |
+
+VPN CloudHub:
+- connection between multiple remote sites to vpn using multiple site to site VPN connections
+- low cost, hub and spoke architecture | ek thau bata multiple thau ma jane |
+- public internet
+
+| multiple on prmiesis lai euta VPC sanga jodne |
+| avaialablity chaiyo vane xutyayera pani pathauna payo |
+
+DX Direct Connect:
+- private but unsecure connection from on premise to AWS VPC
+- dedicated physical connection to DX location
+- configure VGW Virtual Private Gateway, no need CGW
+- for large bandwidth, low latency, lower cost, higher reliability
+
+****
+| DX ma setup garna time lagxa, site to site VPN ma pardaina |
+| DX + site to site VPN backup |
+****
+
+1. Dedicated Connections: 1 10 100 400 Gbps
+2. Hosted Connections: 50 Mbps to 25 Gbps, flexible on demand
+
+| laptop ma wifi slow vayera ethernet jodeko jasto |
+
+Direct Connect Gateway:
+- private connection between on premises to multiple VPC across different regions
+
+DX encryption:
+- not encrypted by default
+- for encryption, combine with site to site VPN although setup more complex
+
+Transit Gateway:
+- hub and spoke to enable transitive routing between VPCs and on premises
+- RAM Resource Access Manager 
+- route table for communication direction
+
+| VPC peering tara transitive |
+
+ECMP Equal Cost Multi Path:
+- transit gateway supports site to site VPN cononection
+- aggregate multiple VPN tunnels for higher bandwith and redundancy
+
+| divide garera multiple thau bata pathaune |
+
+Traffic Mirroring:
+- analyze network traffic packets
+- for content inspection, threat monitoring, troubleshooting network issuse
+
+| VPC flow logs le port info analyze garxa, traffic mirroring chai packet vitra herxa wireshark jasto |
+
+****
+IPv6 troubleshooting:
+-if EC2 instance cant be launched in subnet, its not due to IPv6 exhaustion but because no available ipv4 address left in subnet
+- solution is to add new IPv4 CIDR block to subnet/VPC
+****
+
+Egress-Only Internet Gateway:
+- private to public
+- outbound
+- ipv6
+
+| NAT gateway le piv4, Egress le ipv6 |
+
+SUMMARY:
+Bastion Host: public to private
+NAT Instance: private to public, manual
+NAT Gateway: private to public, AWS managed
+Security Group: instance level, stateful firewall
+NACL: subnet level, stateless firewall
+Ephemeral ports: temporary ports for outgoing connection
+
+VPC Peering: private VPC-VPC, non transitive
+VPC Endpoints: private VPC-AWS service without public internet
+VPC Flow Logs: network traffic data for monitoring and troubleshooting
+Site to Site VPN: encrypted VPC-on premises over internet
+VPN Cloudhub: multiple site to site VPN to VPC using hub and spoke
+
+DX: dedicated physical connection on premises-VPC
+DX Gateway: aggregate DX across regions/accounts
+DX dedicated: fixed speed, DX hosted: variable speed
+DX Encryption: add IPsec VPN or MACsec encryption
+DX Redundancy: add 2nd Dx or Site to Site VPN (cheaper)
+
+Transit Gateway: central hub, transitive routing version of VPC peering
+VPC Traffic Mirroring: packet level inspection, monitoring, inspection
+IPv6: default is IPv4, dual stack with IPv6
+Subnet IPv4 exhaustion: new EC2 instance launch can fail, add another CIDR block to solve
+Egress: like NAT Gateway but for IPv6
+
+
+****
+Networking cost:
+- within region is free
+- across region is fee per GB
+- into S3 from internet is free
+- from S3 to internet is fee per GB
+- if S3TA isn't faster than regular S3 then no fee
+****
+
+****
+NAT Gateway VS Gateway VPC Endpoint:
+fee				free for S3/DynamoDB
+hourly cost 			free
+data processing cost		free
+outbound internet access	private access to AWS services
+****
